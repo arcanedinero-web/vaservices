@@ -1,0 +1,8 @@
+import Link from 'next/link';
+import {brand,site,services,faq} from '../lib/content';
+export function CTA(){return <section className="wrap"><div className="cta"><div><div className="eyebrow">YOUR NEXT BUSINESS ADVANTAGE</div><h2>Ready to work smarter?</h2><p>Tell us what you need. We'll help you explore the right support.</p></div><Link className="button light" href="/contact/">Request a consultation ↗</Link></div></section>}
+export function Intro({tag,title,description,image}){return <section className="pagehero"><div className="wrap split"><div><div className="eyebrow">{tag}</div><h1>{title}</h1><p className="lead">{description}</p><Link className="button" href="/contact/">Discuss your requirements ↗</Link></div>{image&&<img src={'/images/'+image+'.svg'} alt="Illustration of human-led digital business support"/>}</div></section>}
+export function ServiceGrid(){return <div className="cards">{services.map((s,i)=><Link className="servicecard" key={s[0]} href={'/services/'+s[0]+'/'}><span className="num">0{i+1} /</span><h3>{s[1]}</h3><p>{s[3]}</p><span className="arrow">Explore service ↗</span></Link>)}</div>}
+export function FAQ(){return <section className="wrap section"><div className="eyebrow">ANSWERS TO YOUR QUESTIONS</div><h2>Frequently asked questions</h2><div className="faq">{faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>}
+export function JsonLd({data}){return <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(data).replace(/</g,'\\u003c')}}/>}
+export function Breadcrumb({title}){return <div className="wrap breadcrumb"><Link href="/">Home</Link> / {title}</div>}

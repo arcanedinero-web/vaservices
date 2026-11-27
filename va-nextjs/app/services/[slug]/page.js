@@ -1,0 +1,7 @@
+import Link from 'next/link';
+import {notFound} from 'next/navigation';
+import {services,brand,site} from '../../../lib/content';
+import {Intro,CTA,Breadcrumb,JsonLd} from '../../components';
+export function generateStaticParams(){return services.map(s=>({slug:s[0]}))}
+export async function generateMetadata({params}){const {slug}=await params;const s=services.find(s=>s[0]===slug);return s?{title:s[2],description:s[3],alternates:{canonical:'/services/'+slug+'/'}}:{}}
+export default async function Page({params}){const {slug}=await params;const s=services.find(s=>s[0]===slug);if(!s)notFound();return <><JsonLd data={{'@context':'https://schema.org','@type':'Service',name:s[1],description:s[3],provider:{'@type':'Organization',name:brand},url:site+'/services/'+slug+'/'}}/><Breadcrumb title={s[1]}/><Intro tag={s[1]} title={s[2]} description={s[3]} image="workflow"/><section className="wrap section"><h2>What we can help with</h2><div className="cards">{s[4].split('|').map((t,i)=><div className="servicecard" key={t}><span className="num">0{i+1}</span><h3>{t}</h3><p>Support tailored to your agreed scope, tools and business requirements.</p></div>)}</div><h2 className="spaced">Human-led, AI-assisted delivery</h2><p className="narrow">We align on your process, use appropriate approved tools and review deliverables against agreed expectations. AI output is checked by people where needed.</p><Link className="arrow" href="/how-it-works/">Learn how engagement works ↗</Link></section><CTA/></>}
